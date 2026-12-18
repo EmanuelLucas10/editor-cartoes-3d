@@ -145,7 +145,7 @@ const MODELS={
   'Saída autorizada (original)':()=>({v:1,name:'Saída autorizada',card:baseCard(),els:[
     newText({text:'EREM de Jatobá',y:15.82,size:10.52,mode:'cut'}),
     newText({text:'SAÍDA AUTORIZADA',y:0.34,size:8.87,mode:'cut'}),
-    newText({text:'Prof. ª Exemplo',y:-14.07,size:11.46,mode:'relief',z:0.73,vary:true})]}),
+    newText({text:'Prof.ª Exemplo',y:-14.07,size:11.46,mode:'cut',z:0.73,vary:true})]}),
   'Crachá em relevo':()=>{const c=baseCard();c.t=2.4;c.hole={type:'slot',d:3.2,len:14,y:4,x:0};c.frame.on=true;c.swap=true;return{v:1,name:'Crachá em relevo',card:c,els:[
     newText({text:'EREM de Jatobá',y:13,size:7}),
     newText({text:'Nome do aluno',y:-1,size:12,maxW:74,vary:true}),
@@ -494,7 +494,7 @@ function left(){const L=$('#left'),sc=L.scrollTop;L.replaceChildren();
       h('div',{class:'top'},h('span',{},(e.type==='text'?'Texto ':'Imagem ')+MODE[e.mode]+(e.side==='back'?' no verso':'')+(row?`, cartão ${batch.cur+1}`:'')),
         h('button',{onclick:()=>{e.hidden=!e.hidden;panels();changed();}},e.hidden?'Mostrar':'Ocultar'),h('button',{title:'Excluir item','aria-label':'Excluir item',onclick:()=>remove(e.id)},'✕')),body));}
   if(!doc.els.length)L.append(h('p',{class:'help'},'O cartão está vazio. Adicione um texto ou a logo da escola.'));
-  L.append(h('div',{class:'btns'},h('button',{onclick:()=>add(newText({y:freeY(),side,mode:side==='back'?'engrave':'relief'}))},'+ Texto'),h('button',{onclick:()=>pick('image/*,.svg',f=>addImage(f[0]))},'+ Logo ou imagem')));
+  L.append(h('div',{class:'btns'},h('button',{onclick:()=>add(newText({y:freeY(),side,mode:side==='back'?'engrave':'cut'}))},'+ Texto'),h('button',{onclick:()=>pick('image/*,.svg',f=>addImage(f[0]))},'+ Logo ou imagem')));
   L.scrollTop=sc;}
 function freeY(){const u=doc.els.filter(e=>e.side===side).map(e=>e.y);let b=0,bd=-1;for(let y=-doc.card.h/2+7;y<=doc.card.h/2-7;y+=1){const m=Math.min(99,...u.map(v=>Math.abs(v-y)));if(m>bd){bd=m;b=y;}}return Math.round(b);}
 function add(e){doc.els.push(e);select(e.id);changed();}
