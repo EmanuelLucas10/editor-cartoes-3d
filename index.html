@@ -145,13 +145,13 @@ const MODELS={
   'Saída autorizada (original)':()=>({v:1,name:'Saída autorizada',card:baseCard(),els:[
     newText({text:'EREM de Jatobá',y:15.82,size:10.52,mode:'cut'}),
     newText({text:'SAÍDA AUTORIZADA',y:0.34,size:8.87,mode:'cut'}),
-    newText({text:'Prof.ª Aliny',y:-14.07,size:11.46,mode:'relief',z:0.73,vary:true})]}),
+    newText({text:'Prof. ª Exemplo',y:-14.07,size:11.46,mode:'relief',z:0.73,vary:true})]}),
   'Crachá em relevo':()=>{const c=baseCard();c.t=2.4;c.hole={type:'slot',d:3.2,len:14,y:4,x:0};c.frame.on=true;c.swap=true;return{v:1,name:'Crachá em relevo',card:c,els:[
     newText({text:'EREM de Jatobá',y:13,size:7}),
     newText({text:'Nome do aluno',y:-1,size:12,maxW:74,vary:true}),
     newText({text:'Turma 1º A',y:-16,size:6.5,vary:true})]}},
   'Chaveiro com nome':()=>{const c=baseCard();Object.assign(c,{w:60,h:20,t:2.4,r:10});c.hole={type:'round',d:4.5,len:14,y:10,x:-23.5};c.swap=true;return{v:1,name:'Chaveiro',card:c,els:[
-    newText({text:'Aliny',x:4,y:0,size:12,maxW:42,vary:true})]}},
+    newText({text:'Exemplo',x:4,y:0,size:12,maxW:42,vary:true})]}},
   'Cartão em branco':()=>({v:1,name:'Cartão novo',card:baseCard(),els:[]})
 };
 let doc=MODELS['Saída autorizada (original)'](), assets={}, batch={on:false,rows:[],cur:0};
